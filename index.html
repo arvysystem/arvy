@@ -6,107 +6,161 @@
 <title>ARVY Mobile App</title>
 <style>
   :root {
-    --bg: #f4f7f5;
+    --bg: #f5f5f0;
     --card: #ffffff;
-    --accent: #187a4e;
-    --accent-dark: #12643f;
-    --text: #152c22;
-    --muted: #62776c;
-    --shadow: 0 10px 30px rgba(24, 122, 78, 0.08);
+    --ink: #1a1a1a;
+    --muted: #6b6b66;
+    --line: #dcdcd4;
+    --green: #1f7a4d;
+    --green-dark: #17613c;
   }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
+
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     background: var(--bg);
-    color: var(--text);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    color: var(--ink);
     min-height: 100vh;
-    padding: 20px;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    -webkit-font-smoothing: antialiased;
   }
+
   .card {
+    width: 100%;
+    max-width: 400px;
     background: var(--card);
-    border-radius: 24px;
-    padding: 36px 24px;
-    max-width: 380px;
-    width: 100%;
-    text-align: center;
-    box-shadow: var(--shadow);
-    border: 1px solid #dbe6df;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 32px 28px 24px;
   }
+
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 24px;
+  }
+
   .logo {
-    width: 80px;
-    height: 80px;
-    border-radius: 20px;
-    margin: 0 auto 16px;
-    background: #e8f5ee;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: var(--green);
+    color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 40px;
-  }
-  h1 { font-size: 24px; font-weight: 800; margin-bottom: 8px; color: var(--accent); }
-  p { font-size: 14px; color: var(--muted); line-height: 1.5; margin-bottom: 24px; }
-  .btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    padding: 15px;
-    border-radius: 14px;
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  h1 {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .platform {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
     text-decoration: none;
     cursor: pointer;
-    border: none;
-    transition: transform 0.15s, background 0.15s;
+    border: 1px solid transparent;
+    transition: background 0.15s ease, border-color 0.15s ease;
   }
+
   .btn-primary {
-    background: var(--accent);
-    color: #fff;
-    margin-bottom: 12px;
-    box-shadow: 0 4px 14px rgba(24, 122, 78, 0.25);
+    background: var(--green);
+    color: #ffffff;
   }
-  .btn-primary:active { transform: scale(0.98); background: var(--accent-dark); }
+
+  .btn-primary:hover { background: var(--green-dark); }
+
   .btn-secondary {
-    background: #eaf3ed;
-    color: var(--accent);
+    background: var(--card);
+    color: var(--ink);
+    border-color: var(--ink);
   }
-  .btn-secondary:active { transform: scale(0.98); }
-  .note {
-    margin-top: 20px;
+
+  .btn-secondary:hover { background: var(--bg); }
+
+  .btn:active { opacity: 0.85; }
+
+  .hint {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .hint strong { color: var(--ink); font-weight: 600; }
+
+  .footer {
+    margin-top: 14px;
     font-size: 12px;
-    color: #8da295;
-    line-height: 1.4;
+    color: var(--muted);
   }
 </style>
 </head>
 <body>
 
-<div class="card">
-  <div class="logo">♻️</div>
-  <h1>ARVY Mobile</h1>
-  <p>Piliin ang opsyon sa ibaba upang buksan ang app o i-download ang installer sa iyong telepono.</p>
-
-  <!-- PURE SCHEME LANG: HINDI ITO DADAAN SA PLAY STORE -->
-  <a id="btn-open" class="btn btn-primary" href="arvy://open">
-    Buksan ang ARVY App
-  </a>
-
-  <!-- DIREKTANG DOWNLOAD NG APK -->
-  <a id="btn-download" class="btn btn-secondary" href="arvy.apk" download>
-    I-download ang APK Installer
-  </a>
-
-  <div class="note">
-    Kung wala pang naka-install na app o ayaw bumukas, i-click ang <b>I-download ang APK Installer</b>.
+<main class="card">
+  <div class="header">
+    <div class="logo">ARVY</div>
+    <div>
+      <h1>ARVY Mobile</h1>
+      <p class="platform">Android app</p>
+    </div>
   </div>
-</div>
 
-<script>
-  // Hindi na tayo gagamit ng auto-redirect sa window.onload upang maiwasan ang auto-trigger ng Play Store
-</script>
+  <p class="subtitle">Choose an option below to open the app or download the installer to your phone.</p>
+
+  <div class="actions">
+    <a id="btn-open" class="btn btn-primary" href="arvy://open">Open ARVY App</a>
+    <a id="btn-download" class="btn btn-secondary" href="arvy.apk" download>Download APK Installer</a>
+  </div>
+
+  <p class="hint">
+    App not installed, or it didn't open? Tap <strong>Download APK Installer</strong>.
+  </p>
+
+  <p class="footer">ARVY Smart Reverse Vending System</p>
+</main>
 
 </body>
 </html>
